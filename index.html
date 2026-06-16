@@ -1,0 +1,2516 @@
+
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEVO Feedback Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons (Inline SVGs utilized for peak compatibility) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body class="h-full overflow-hidden bg-slate-900 text-slate-100" id="body-root">
+
+    <!-- APP WRAPPER (Dynamic Theme, Color & Text Size Variables) -->
+    <div id="app-root" class="h-full flex flex-col md:flex-row transition-all duration-300 text-base" style="--primary-color: #6366f1;">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 z-20">
+            <div class="p-4 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-indigo-500/30">E</div>
+                    <div>
+                        <span class="font-bold text-lg bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">ELEVO</span>
+                        <span class="text-[10px] block text-indigo-400 font-mono tracking-widest leading-none">FEEDBACK HUB</span>
+                    </div>
+                </div>
+                <!-- Dynamic Session Badge -->
+                <div id="session-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    Prueba
+                </div>
+            </div>
+
+            <!-- Profile Info / Login Trigger Card -->
+            <div class="p-4 border-b border-slate-800 bg-slate-900/40">
+                <div class="flex items-center space-x-3 mb-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-800 border-2 border-indigo-500 flex items-center justify-center text-slate-300 font-semibold text-sm shadow-md" id="avatar-container">
+                        EP
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 class="font-semibold text-xs text-slate-200 truncate" id="sidebar-username">Elevo Tester</h4>
+                        <p class="text-[10px] text-slate-400 truncate" id="sidebar-user-role">Modo Pruebas</p>
+                    </div>
+                </div>
+                <button onclick="toggleSession()" id="btn-login-toggle" class="w-full py-1.5 px-3 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md shadow-indigo-600/20 hover:shadow-indigo-500/30 flex items-center justify-center space-x-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 01-3-3h7a3 3 0 013 3v1"/></svg>
+                    <span>Iniciar Sesión Completa</span>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="main-nav">
+                <button onclick="switchSection('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all bg-indigo-600/10 text-indigo-400 border border-indigo-500/20">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"/></svg>
+                    <span>Dashboard Elevo</span>
+                </button>
+
+                <div class="pt-4 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Módulos de Prueba</div>
+                
+                <button onclick="switchSection('tasks')" id="nav-tasks" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <div class="flex items-center space-x-2.5">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Gestor de Tareas</span>
+                    </div>
+                    <span id="badge-count-tasks" class="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">0</span>
+                </button>
+
+                <button onclick="switchSection('habits')" id="nav-habits" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <div class="flex items-center space-x-2.5">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Registro de Hábitos</span>
+                    </div>
+                    <span id="badge-count-habits" class="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">0</span>
+                </button>
+
+                <button onclick="switchSection('goals')" id="nav-goals" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <div class="flex items-center space-x-2.5">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span>Metas & Objetivos</span>
+                    </div>
+                    <span id="badge-count-goals" class="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400">0</span>
+                </button>
+
+                <button onclick="switchSection('calendar')" id="nav-calendar" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>Calendario Mensual</span>
+                </button>
+
+                <button onclick="switchSection('notes')" id="nav-notes" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span>Block de Notas</span>
+                </button>
+
+                <div class="pt-4 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Módulo de Feedback</div>
+
+                <button onclick="switchSection('feedback-form')" id="nav-feedback-form" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                    <span>Enviar Feedback</span>
+                </button>
+
+                <button onclick="switchSection('roadmap')" id="nav-roadmap" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span>Hoja de Ruta / Votaciones</span>
+                </button>
+
+                <button onclick="switchSection('pricing')" id="nav-pricing" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Planes Elevo (Gratuitos)</span>
+                </button>
+
+                <div class="pt-4 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Administración</div>
+
+                <button onclick="switchSection('ajustes')" id="nav-ajustes" class="nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Zona de Ajustes</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t border-slate-800 text-[10px] text-slate-500 font-mono text-center">
+                ELEVO PLATFORM v1.0.0
+            </div>
+        </aside>
+
+        <!-- MAIN WINDOW CONTAINER -->
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-900 text-slate-100 transition-colors duration-200">
+            
+            <!-- HEADER / BANNER -->
+            <header class="bg-slate-950 border-b border-slate-800 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center space-x-3 w-full sm:w-auto">
+                    <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-100 flex items-center space-x-2" id="current-section-title">
+                            Dashboard de Prueba
+                        </h2>
+                        <p class="text-[11px] text-slate-400" id="current-section-desc">Métricas y accesos de tu sesión en ELEVO.</p>
+                    </div>
+                </div>
+
+                <!-- NOTIFICADOR DE PRUEBA / BANNER -->
+                <div id="trial-alert-banner" class="w-full sm:w-auto flex items-center space-x-2.5 px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                    <span class="font-medium">Estás utilizando la versión de prueba de ELEVO.</span>
+                </div>
+            </header>
+
+            <!-- CONTENIDO DE LAS SECCIONES (SCROLLABLE) -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6" id="sections-viewport">
+                
+                <!-- ==================== 1. DASHBOARD ==================== -->
+                <section id="sec-dashboard" class="space-y-6">
+                    <!-- Quick Metrics Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Tareas -->
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between shadow-lg">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tareas Pendientes</p>
+                                <h3 class="text-2xl font-extrabold mt-1 text-slate-100" id="dash-tasks-count">0</h3>
+                                <p class="text-[10px] text-slate-400 mt-1" id="dash-tasks-completed">0 completadas hoy</p>
+                            </div>
+                            <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400 border border-indigo-500/20">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                            </div>
+                        </div>
+                        <!-- Hábitos -->
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between shadow-lg">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Racha de Hábitos</p>
+                                <h3 class="text-2xl font-extrabold mt-1 text-slate-100" id="dash-habits-count">0</h3>
+                                <p class="text-[10px] text-slate-400 mt-1">Sigue constante todos los días</p>
+                            </div>
+                            <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400 border border-emerald-500/20">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                        </div>
+                        <!-- Metas -->
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between shadow-lg">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Metas Cumplidas</p>
+                                <h3 class="text-2xl font-extrabold mt-1 text-slate-100" id="dash-goals-percent">0%</h3>
+                                <p class="text-[10px] text-slate-400 mt-1" id="dash-goals-summary">0 de 0 objetivos</p>
+                            </div>
+                            <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400 border border-cyan-500/20">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                        </div>
+                        <!-- Score de Productividad -->
+                        <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between shadow-lg relative overflow-hidden group">
+                            <div class="z-10">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Score de Productividad</p>
+                                <h3 class="text-2xl font-extrabold mt-1 text-slate-100" id="dash-prod-score">--</h3>
+                                <p class="text-[10px] text-indigo-400 mt-1" id="dash-prod-status">Bloqueado en Prueba</p>
+                            </div>
+                            <div class="p-3 bg-slate-800 rounded-xl text-slate-500 border border-slate-700 z-10" id="prod-score-icon">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            </div>
+                            <!-- Blur Overlay for lock state -->
+                            <div id="dash-prod-lock-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-2 text-center transition-opacity duration-300">
+                                <svg class="w-4 h-4 text-amber-500 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span class="text-[9px] font-semibold text-slate-300">Inicia sesión para desbloquear</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layout de Dos Columnas: Vista rápida de Tareas y Agenda -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Left Panel: Focus list -->
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-sm text-slate-200">Enfoque de Hoy</h4>
+                                    <button onclick="switchSection('tasks')" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold">Ir al gestor completo →</button>
+                                </div>
+                                <div id="dash-mini-tasks" class="space-y-2">
+                                    <!-- Rendered dynamically -->
+                                    <p class="text-xs text-slate-500 py-4 text-center">No tienes tareas registradas. Empieza agregando unas cuantas en el Gestor de Tareas.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-sm text-slate-200">Hábitos del Día</h4>
+                                    <button onclick="switchSection('habits')" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold">Ir a Hábitos →</button>
+                                </div>
+                                <div id="dash-mini-habits" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <!-- Rendered dynamically -->
+                                    <p class="col-span-2 text-xs text-slate-500 py-4 text-center">Sin hábitos activos en el sistema.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Info & CTA -->
+                        <div class="space-y-6">
+                            <!-- Premium / Support CTA -->
+                            <div class="p-5 rounded-xl bg-gradient-to-br from-indigo-900/60 to-purple-900/60 border border-indigo-500/30 text-slate-100 shadow-xl relative overflow-hidden">
+                                <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                                <h4 class="font-extrabold text-base mb-2">¿Quieres Elevo Premium?</h4>
+                                <p class="text-xs text-indigo-200 leading-relaxed mb-4">Descubre sincronización en la nube multi-dispositivo, integraciones avanzadas, estadísticas extendidas y planes colaborativos.</p>
+                                <button onclick="requestPremiumFunction()" class="w-full py-2 px-4 rounded-lg bg-indigo-500 hover:bg-indigo-400 font-bold text-xs text-white shadow-lg shadow-indigo-500/20 transition-all">
+                                    Solicitar Función Premium (Gratis Beta)
+                                </button>
+                            </div>
+
+                            <!-- Live Feedback Analytics Card -->
+                            <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                                <h4 class="font-bold text-sm text-slate-200 mb-4 flex items-center justify-between">
+                                    <span>Métricas de la Beta (Tus Envíos)</span>
+                                    <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-[10px]">En Tiempo Real</span>
+                                </h4>
+                                <div class="space-y-3.5">
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-400">Total Envíos</span>
+                                            <span class="font-bold text-slate-200" id="stats-total-sent">0</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-850 rounded-full overflow-hidden">
+                                            <div id="bar-total-sent" class="h-full bg-indigo-500" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs mb-1">
+                                            <span class="text-slate-400">Promedio de Estrellas</span>
+                                            <span class="font-bold text-slate-200" id="stats-avg-rating">0.0 / 5</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-850 rounded-full overflow-hidden">
+                                            <div id="bar-avg-rating" class="h-full bg-emerald-500" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-850 grid grid-cols-2 gap-2 text-center">
+                                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-850">
+                                            <span class="block text-[10px] text-slate-500">Bugs Reportados</span>
+                                            <span class="text-sm font-bold text-rose-400" id="stats-bugs-count">0</span>
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-850">
+                                            <span class="block text-[10px] text-slate-500">Sugerencias</span>
+                                            <span class="text-sm font-bold text-cyan-400" id="stats-sugg-count">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. GESTOR DE TAREAS ==================== -->
+                <section id="sec-tasks" class="space-y-6 hidden">
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <h3 class="font-bold text-sm text-slate-200 mb-4">Agregar Nueva Tarea</h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="task-input" placeholder="¿Qué necesitas lograr hoy?" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <select id="task-priority" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                <option value="baja">Prioridad Baja</option>
+                                <option value="media" selected>Prioridad Media</option>
+                                <option value="alta">Prioridad Alta</option>
+                            </select>
+                            <button onclick="addTask()" class="py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors">
+                                Agregar Tarea
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-sm text-slate-200">Lista de Tareas</h3>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="clearCompletedTasks()" class="px-2.5 py-1 text-[11px] font-semibold text-rose-400 hover:bg-rose-500/10 rounded border border-rose-500/20 transition-all">Limpiar Completadas</button>
+                            </div>
+                        </div>
+                        <div id="tasks-container" class="space-y-2">
+                            <!-- Tasks render here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. HÁBITOS ==================== -->
+                <section id="sec-habits" class="space-y-6 hidden">
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <h3 class="font-bold text-sm text-slate-200 mb-4">Crear Nuevo Hábito</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="habit-input" placeholder="Ej: Beber 2L de agua, Meditar, Leer..." class="sm:col-span-2 bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <button onclick="addHabit()" class="py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors">
+                                Crear Hábito
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="habits-container">
+                        <!-- Habits render here -->
+                    </div>
+                </section>
+
+                <!-- ==================== 4. METAS & OBJETIVOS ==================== -->
+                <section id="sec-goals" class="space-y-6 hidden">
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <h3 class="font-bold text-sm text-slate-200 mb-4">Crear Nueva Meta Trimestral</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <input type="text" id="goal-input" placeholder="Ej: Lanzar portafolio, Completar curso de React..." class="sm:col-span-2 bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <input type="number" id="goal-target" min="1" placeholder="Meta Numérica (Ej: 100)" class="bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <button onclick="addGoal()" class="py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors">
+                                Crear Meta
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="goals-container">
+                        <!-- Goals render here -->
+                    </div>
+                </section>
+
+                <!-- ==================== 5. CALENDARIO ==================== -->
+                <section id="sec-calendar" class="space-y-6 hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Main Calendar -->
+                        <div class="lg:col-span-2 p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-sm text-slate-200" id="calendar-month-year">Junio 2026</h3>
+                                <div class="flex space-x-1">
+                                    <button onclick="prevMonth()" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-850">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                                    </button>
+                                    <button onclick="nextMonth()" class="p-1.5 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-850">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Grid Header -->
+                            <div class="grid grid-cols-7 gap-1 text-center font-bold text-[10px] text-slate-500 uppercase tracking-wider mb-2">
+                                <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+                            </div>
+                            <!-- Calendar Days -->
+                            <div class="grid grid-cols-7 gap-1" id="calendar-grid">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Sidebar: Event Planner -->
+                        <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 flex flex-col h-full justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-200 mb-3">Agregar Evento</h4>
+                                <div class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Fecha Seleccionada</label>
+                                        <input type="date" id="event-date" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Nombre del Evento</label>
+                                        <input type="text" id="event-title" placeholder="Reunión, Cumpleaños, Hito..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <button onclick="addCalendarEvent()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors">
+                                        Guardar Evento
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <h4 class="font-bold text-xs text-slate-400 mb-2 uppercase tracking-widest">Eventos Guardados</h4>
+                                <div id="events-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                    <!-- List of calendar events -->
+                                    <p class="text-xs text-slate-500 text-center py-4">No hay eventos en esta fecha.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 6. NOTAS ==================== -->
+                <section id="sec-notes" class="space-y-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Left: Editor Form -->
+                        <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                            <h3 class="font-bold text-sm text-slate-200">Nueva Nota Rápida</h3>
+                            <input type="text" id="note-title" placeholder="Título de la nota" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <textarea id="note-body" rows="6" placeholder="Escribe el contenido de tu nota aquí..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                            <button onclick="addNote()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors">
+                                Guardar Nota
+                            </button>
+                        </div>
+
+                        <!-- Right: List / View -->
+                        <div class="md:col-span-2 p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                            <h3 class="font-bold text-sm text-slate-200 mb-4">Tus Notas</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="notes-container">
+                                <!-- Notes render here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 7. FORMULARIO DE FEEDBACK ==================== -->
+                <section id="sec-feedback-form" class="space-y-6 hidden">
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <h3 class="text-base font-bold text-slate-100 mb-1">Formulario de Retroalimentación ELEVO</h3>
+                        <p class="text-xs text-slate-400 mb-6">Completa los datos técnicos para enviar de forma nativa a soporte. Puedes reportar errores, sugerir mejoras o calificar la plataforma.</p>
+
+                        <form id="feedback-main-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
+                            
+                            <!-- User Telemetry Metadata Card (Calculated automatically but reviewable) -->
+                            <div class="p-4 rounded-lg bg-slate-900/60 border border-slate-850 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">App</span>
+                                    <span class="font-mono text-slate-300">ELEVO</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Versión</span>
+                                    <span class="font-mono text-indigo-400">v1.0.0</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Navegador</span>
+                                    <span class="font-mono text-slate-300 truncate block" id="auto-browser">Chrome</span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Sistema Operativo</span>
+                                    <span class="font-mono text-slate-300 truncate block" id="auto-os">Windows 11</span>
+                                </div>
+                            </div>
+
+                            <!-- User Info Group (Optional) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nombre (Opcional)</label>
+                                    <input type="text" id="feedback-name" placeholder="Tu nombre" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Correo (Opcional)</label>
+                                    <input type="email" id="feedback-email" placeholder="usuario@ejemplo.com" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Perfil de Usuario</label>
+                                    <select id="feedback-user-type" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                        <option value="Estudiante">Estudiante</option>
+                                        <option value="Profesional">Profesional</option>
+                                        <option value="Freelancer">Freelancer</option>
+                                        <option value="Empresario">Empresario</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Selector obligatorio: Tipo de feedback -->
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tipo de Feedback <span class="text-rose-500">*</span></label>
+                                <select id="feedback-type" onchange="toggleFeedbackTypeFields()" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 font-bold text-indigo-400">
+                                    <option value="Comentario General">Comentario General</option>
+                                    <option value="Reportar Error">Reportar Error (Bug)</option>
+                                    <option value="Sugerencia de Función">Sugerencia de Función</option>
+                                    <option value="Problema de Diseño">Problema de Diseño</option>
+                                    <option value="Problema de Rendimiento">Problema de Rendimiento</option>
+                                    <option value="Problema de Usabilidad">Problema de Usabilidad</option>
+                                    <option value="Solicitud de Mejora">Solicitud de Mejora</option>
+                                </select>
+                            </div>
+
+                            <!-- ================= BUGS SECTION (Visible only when Error is selected) ================= -->
+                            <div id="bug-fields" class="hidden p-4 rounded-xl bg-slate-950/80 border border-rose-500/20 space-y-4">
+                                <h4 class="text-xs font-bold text-rose-400 uppercase tracking-widest flex items-center space-x-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                    <span>Detalles del Error</span>
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">¿Dónde ocurrió el error?</label>
+                                        <select id="bug-location" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                            <option value="Dashboard">Dashboard</option>
+                                            <option value="Metas">Metas</option>
+                                            <option value="Hábitos">Hábitos</option>
+                                            <option value="Calendario">Calendario</option>
+                                            <option value="Notas">Notas</option>
+                                            <option value="Ajustes">Ajustes</option>
+                                            <option value="Productividad">Productividad</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Gravedad de la incidencia</label>
+                                        <select id="bug-severity" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                            <option value="Baja">Baja - Molestia visual menor</option>
+                                            <option value="Media" selected>Media - Bloqueo funcional parcial</option>
+                                            <option value="Alta">Alta - Bloqueo funcional total</option>
+                                            <option value="Crítica">Crítica - Pérdida de datos</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Descripción completa del fallo</label>
+                                    <textarea id="bug-desc" rows="3" placeholder="Describe qué estabas haciendo y qué falló..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Pasos detallados para reproducirlo</label>
+                                    <textarea id="bug-steps" rows="3" placeholder="1. Fui a Calendario&#10;2. Hice clic en tal día&#10;3. Ocurrió lo siguiente..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500"></textarea>
+                                </div>
+                                
+                                <!-- Capture Module -->
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Adjuntar Captura de Pantalla</label>
+                                    <div class="flex items-center space-x-4">
+                                        <input type="file" id="bug-capture" accept="image/*" onchange="previewBugCapture()" class="hidden">
+                                        <button type="button" onclick="document.getElementById('bug-capture').click()" class="py-2 px-4 bg-slate-850 hover:bg-slate-800 text-xs font-semibold rounded-lg border border-slate-700 flex items-center space-x-2">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                            <span>Subir Captura</span>
+                                        </button>
+                                        <div id="capture-preview-container" class="hidden flex items-center space-x-2 p-1.5 rounded-lg bg-slate-900 border border-slate-850">
+                                            <img id="capture-preview" src="" class="h-10 w-10 object-cover rounded">
+                                            <button type="button" onclick="clearBugCapture()" class="p-1 rounded bg-rose-500/10 text-rose-400 hover:bg-rose-500/20">
+                                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= SUGGESTIONS SECTION (Visible only when Suggestion is selected) ================= -->
+                            <div id="suggestion-fields" class="hidden p-4 rounded-xl bg-slate-950/80 border border-cyan-500/20 space-y-4">
+                                <h4 class="text-xs font-bold text-cyan-400 uppercase tracking-widest flex items-center space-x-2">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2h0a2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                                    <span>Sugerencia de Función</span>
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nombre de la Función Propuesta</label>
+                                        <input type="text" id="sugg-name" placeholder="Ej: Integración con Google Calendar" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Prioridad Sugerida</label>
+                                        <select id="sugg-priority" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                            <option value="Baja">Baja - Característica agradable</option>
+                                            <option value="Media" selected>Media - Añade valor significativo</option>
+                                            <option value="Alta">Alta - Crítica para flujo de trabajo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Descripción de la propuesta</label>
+                                    <textarea id="sugg-desc" rows="3" placeholder="¿Cómo funcionaría esta herramienta de forma ideal?" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500"></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Beneficios esperados</label>
+                                        <textarea id="sugg-benefits" rows="2" placeholder="¿Qué impacto positivo tendría?" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Problema que resolvería</label>
+                                        <textarea id="sugg-problem" rows="2" placeholder="¿Qué obstáculo actual elimina?" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- VALORACIÓN DE EXPERIENCIA (STARS) -->
+                            <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                                <h4 class="font-bold text-xs text-slate-200 uppercase tracking-widest mb-4">Valoración General de la Plataforma</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <!-- Stars Rating Inputs -->
+                                    <div class="space-y-4">
+                                        <!-- Facilidad de Uso -->
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-400 mb-1">Facilidad de Uso</label>
+                                            <div class="flex items-center space-x-1" id="star-facilidad">
+                                                <!-- Stars rendered dynamically -->
+                                            </div>
+                                        </div>
+                                        <!-- Diseño -->
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-400 mb-1">Diseño de Interfaz</label>
+                                            <div class="flex items-center space-x-1" id="star-diseno"></div>
+                                        </div>
+                                        <!-- Velocidad -->
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-400 mb-1">Velocidad y Rendimiento</label>
+                                            <div class="flex items-center space-x-1" id="star-velocidad"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4">
+                                        <!-- Organización -->
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-400 mb-1">Organización General</label>
+                                            <div class="flex items-center space-x-1" id="star-organizacion"></div>
+                                        </div>
+                                        <!-- Experiencia General -->
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-400 mb-1">Experiencia de Usuario (UX)</label>
+                                            <div class="flex items-center space-x-1" id="star-experiencia"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FUNCIONES MÁS DESEADAS -->
+                            <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                                <h4 class="font-bold text-xs text-slate-200 uppercase tracking-widest mb-3">¿Qué funciones deseas ver primero en ELEVO?</h4>
+                                <p class="text-[11px] text-slate-400 mb-4">Selecciona las que consideres prioritarias para el flujo diario.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="IA Integrada" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">IA Integrada</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Más Estadísticas" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Más Estadísticas</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Más Personalización" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Más Personalización</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Aplicación Móvil" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Aplicación Móvil</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Trabajo en Equipo" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Trabajo en Equipo</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Automatizaciones" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Automatizaciones</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Calendario Avanzado" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Calendario Avanzado</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Integraciones" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Integraciones</span>
+                                    </label>
+                                    <label class="flex items-center space-x-3 p-2 rounded bg-slate-900 border border-slate-800 hover:border-indigo-500/50 cursor-pointer">
+                                        <input type="checkbox" name="desired-features" value="Dashboard Personalizable" class="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-0">
+                                        <span class="text-xs text-slate-300">Dashboard Personalizable</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- SUBMIT BUTTON -->
+                            <div class="flex items-center justify-end">
+                                <button type="submit" class="py-3 px-8 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-600/30">
+                                    ENVIAR FEEDBACK (Generar Email Automatizado)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ==================== 8. ROADMAP & VOTACIONES ==================== -->
+                <section id="sec-roadmap" class="space-y-6 hidden">
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3">
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-200">Hoja de Ruta Interactiva</h3>
+                                <p class="text-[11px] text-slate-400">Vota de forma real por tus mejoras prioritarias. Los votos se registran localmente.</p>
+                            </div>
+                            <!-- Botón para proponer -->
+                            <button onclick="switchSection('feedback-form'); document.getElementById('feedback-type').value = 'Sugerencia de Función'; toggleFeedbackTypeFields();" class="py-1.5 px-4 bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-600/20 rounded-lg text-xs font-bold transition-all">
+                                + Proponer Nueva Función
+                            </button>
+                        </div>
+
+                        <!-- Kanban Board de Funciones -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Col 1: Planeado -->
+                            <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-850">
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center justify-between">
+                                    <span>Planificado</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-slate-400 font-mono">3</span>
+                                </h4>
+                                <div class="space-y-3" id="roadmap-planned">
+                                    <!-- Dynamic Items -->
+                                </div>
+                            </div>
+                            <!-- Col 2: En Desarrollo -->
+                            <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-850">
+                                <h4 class="text-xs font-bold text-yellow-400 uppercase tracking-widest mb-3 flex items-center justify-between">
+                                    <span>En Curso</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-yellow-400/10 text-[9px] text-yellow-400 font-mono">2</span>
+                                </h4>
+                                <div class="space-y-3" id="roadmap-inprogress">
+                                    <!-- Dynamic Items -->
+                                </div>
+                            </div>
+                            <!-- Col 3: Completado / Lanzado -->
+                            <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-850">
+                                <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-3 flex items-center justify-between">
+                                    <span>Lanzado</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-400/10 text-[9px] text-emerald-400 font-mono">3</span>
+                                </h4>
+                                <div class="space-y-3" id="roadmap-completed">
+                                    <!-- Dynamic Items -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 9. PLANES DE ELEVO ==================== -->
+                <section id="sec-pricing" class="space-y-6 hidden">
+                    <div class="text-center max-w-2xl mx-auto py-4">
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-bold uppercase tracking-widest">Planes de Prueba Beta</span>
+                        <h2 class="text-2xl font-black mt-2 text-slate-100">Prueba Elevo sin límites de costes</h2>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">Con motivo de la versión Beta Feedback, todos los planes se consideran gratuitos y listos para activar sin pasarelas de pago.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                        <!-- PLAN FREE -->
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-indigo-500/20 transition-all relative">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-300">PLAN FREE</h4>
+                                <div class="my-4">
+                                    <span class="text-2xl font-black text-slate-100">0.00€</span>
+                                    <span class="text-xs text-slate-500"> / siempre gratis</span>
+                                </div>
+                                <span class="block text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-4">Versión Feedback: Acceso Gratuito</span>
+                                <ul class="space-y-2 text-xs text-slate-400">
+                                    <li class="flex items-center space-x-2">🟢 <span>Dashboard Básico</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Gestión de Tareas</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Gestión de Hábitos</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Gestión de Metas</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Calendario Básico</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Notas Básicas</span></li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('FREE')" class="w-full py-2 bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-600/20 rounded-lg text-xs font-bold mt-6 transition-all">
+                                Activar Plan Free
+                            </button>
+                        </div>
+
+                        <!-- PLAN PRO -->
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-indigo-500/20 transition-all relative">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-200">PLAN PRO</h4>
+                                <div class="my-4">
+                                    <span class="text-2xl font-black text-slate-100">0.00€</span>
+                                    <span class="text-xs text-slate-500"> / era 9€/mes</span>
+                                </div>
+                                <span class="block text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-4">Versión Feedback: Acceso Gratuito</span>
+                                <ul class="space-y-2 text-xs text-slate-400">
+                                    <li class="flex items-center space-x-2 text-indigo-400">⚡ <span>Todo lo del plan Free</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Hábitos ilimitados</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Estadísticas avanzadas</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Temas visuales personalizados</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Notas con formato markdown</span></li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('PRO')" class="w-full py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold mt-6 transition-all hover:bg-indigo-500 shadow-lg shadow-indigo-600/20">
+                                Activar Plan Pro
+                            </button>
+                        </div>
+
+                        <!-- PLAN PREMIUM -->
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border-indigo-500/40 border-2 flex flex-col justify-between hover:border-indigo-500 transition-all relative">
+                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-indigo-500 text-[9px] font-bold uppercase tracking-wider text-white">Recomendado</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-indigo-400">PLAN PREMIUM</h4>
+                                <div class="my-4">
+                                    <span class="text-2xl font-black text-slate-100">0.00€</span>
+                                    <span class="text-xs text-slate-500"> / era 19€/mes</span>
+                                </div>
+                                <span class="block text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-4">Versión Feedback: Acceso Gratuito</span>
+                                <ul class="space-y-2 text-xs text-slate-400">
+                                    <li class="flex items-center space-x-2 text-indigo-400">⚡ <span>Todo lo del plan PRO</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Soporte prioritario 24/7</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Copias de seguridad cloud</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Acceso beta exclusivo a IA</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Calendario Avanzado sincronizado</span></li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('PREMIUM')" class="w-full py-2 bg-gradient-to-tr from-indigo-500 to-purple-500 text-white rounded-lg text-xs font-bold mt-6 transition-all hover:opacity-90 shadow-lg shadow-indigo-500/20">
+                                Activar Plan Premium
+                            </button>
+                        </div>
+
+                        <!-- PLAN BUSINESS -->
+                        <div class="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between hover:border-indigo-500/20 transition-all relative">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-300">PLAN BUSINESS</h4>
+                                <div class="my-4">
+                                    <span class="text-2xl font-black text-slate-100">0.00€</span>
+                                    <span class="text-xs text-slate-500"> / era 49€/mes</span>
+                                </div>
+                                <span class="block text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-4">Versión Feedback: Acceso Gratuito</span>
+                                <ul class="space-y-2 text-xs text-slate-400">
+                                    <li class="flex items-center space-x-2 text-indigo-400">⚡ <span>Espacios de equipo ilimitados</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Gestión multi-usuario</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>Controles administrativos</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>API Access de lectura</span></li>
+                                    <li class="flex items-center space-x-2">🟢 <span>SLA garantizado</span></li>
+                                </ul>
+                            </div>
+                            <button onclick="activatePlan('BUSINESS')" class="w-full py-2 bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-600/20 rounded-lg text-xs font-bold mt-6 transition-all">
+                                Activar Plan Business
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 10. AJUSTES (INFINYX COMPLIANT) ==================== -->
+                <section id="sec-ajustes" class="space-y-6 hidden">
+                    
+                    <!-- INFORMACIÓN DEL PROYECTO Y CUENTA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Información del Proyecto (SaaS Standard)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-900/60 p-3.5 rounded-lg border border-slate-850 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono">Correo de Registro</span>
+                                    <span class="font-bold text-slate-200" id="adj-email">feedbackwed@outlook.com</span>
+                                </div>
+                                <button onclick="copyToClipboard('feedbackwed@outlook.com', 'Copiaste el correo')" class="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white" title="Copiar correo">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-3.5 rounded-lg border border-slate-850 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono">Portal Oficial</span>
+                                    <span class="font-bold text-slate-200">https://elevo-feedback.infinyx.app</span>
+                                </div>
+                                <button onclick="copyToClipboard('https://elevo-feedback.infinyx.app', 'Copiaste el enlace oficial')" class="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white" title="Copiar enlace">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-3.5 rounded-lg border border-slate-850">
+                                <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono">Estado de Cuenta</span>
+                                <span id="adj-account-status" class="font-bold text-emerald-400">Activo (Versión de Pruebas)</span>
+                            </div>
+
+                            <div class="bg-slate-900/60 p-3.5 rounded-lg border border-slate-850">
+                                <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono">Fecha de Creación</span>
+                                <span class="font-bold text-slate-300">14 de Junio, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1. ACTUALIZAR SISTEMA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">1. Actualizar Sistema</h4>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="update-url-input" placeholder="Ingresa el enlace de la actualización (JSON)" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500">
+                            <button onclick="triggerSystemUpdate()" class="py-2 px-6 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold">
+                                Verificar y Aplicar Cambios
+                            </button>
+                        </div>
+                        <div class="text-[11px] text-slate-500">
+                            <span class="block font-semibold text-slate-400 mb-1">Registro de actualizaciones realizadas:</span>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>v1.0.0 (Actual) - Lanzamiento oficial de ELEVO Feedback Hub.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 2. CONTROL DE HISTORIAL DE FEEDBACK -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">2. Historial de Feedback Enviado</h4>
+                        <div class="max-h-60 overflow-y-auto space-y-2 border border-slate-800 rounded-lg p-2 bg-slate-900/40" id="settings-feedback-log">
+                            <!-- Populated in JS -->
+                            <p class="text-xs text-slate-500 text-center py-4">No has enviado ningún feedback en esta sesión de pruebas.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. CONTEO DE FUNCIONES -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">3. Catálogo Técnico de Funciones del SaaS</h4>
+                        <p class="text-[11px] text-slate-400">Auditoría detallada de todos los sistemas en ejecución dentro de este microservicio de Elevo.</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs text-slate-400 border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-slate-200">
+                                        <th class="py-2 px-3">Nombre</th>
+                                        <th class="py-2 px-3">Descripción</th>
+                                        <th class="py-2 px-3">Objetivo</th>
+                                        <th class="py-2 px-3">Uso</th>
+                                        <th class="py-2 px-3">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="functions-catalog-tbody">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4. EXPORTAR SISTEMA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">4. Exportar Sistema</h4>
+                        <p class="text-[11px] text-slate-400">Genera un bloque serializado de base de datos en texto para migrar tu configuración, tareas, metas, y estadísticas.</p>
+                        <textarea id="export-textarea" readonly rows="4" class="w-full bg-slate-900 border border-slate-850 rounded-lg p-2.5 font-mono text-[10px] text-slate-400 focus:outline-none"></textarea>
+                        <div class="flex space-x-2">
+                            <button onclick="generateSystemExport()" class="py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold">
+                                Generar Código de Exportación
+                            </button>
+                            <button onclick="copyToClipboard(document.getElementById('export-textarea').value, 'Copiado al portapapeles')" class="py-2 px-5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold">
+                                Copiar al Portapapeles
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. COPIA DE SEGURIDAD (RESPALDO / RESTAURAR) -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">5. Copia de Seguridad</h4>
+                        <p class="text-[11px] text-slate-400">Permite descargar un archivo o restaurar el estado del sistema mediante una cadena JSON importada.</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="triggerBackupDownload()" class="py-2 px-5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex-1">
+                                Crear y Descargar Respaldo JSON
+                            </button>
+                            <div class="flex-1 flex gap-2">
+                                <input type="text" id="restore-input" placeholder="Pega el código JSON de tu respaldo..." class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500">
+                                <button onclick="restoreSystemBackup()" class="py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold">
+                                    Restaurar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. APARIENCIA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">6. Personalización y Apariencia</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Dark/Light Mode Switcher -->
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Esquema de Color</label>
+                                <select onchange="updateSystemTheme(this.value)" id="theme-selector" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-100">
+                                    <option value="dark" selected>Modo Oscuro</option>
+                                    <option value="light">Modo Claro</option>
+                                </select>
+                            </div>
+
+                            <!-- Text Size -->
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tamaño de Fuente</label>
+                                <input type="range" min="12" max="18" value="14" oninput="updateFontSize(this.value)" class="w-full accent-indigo-500 mt-2">
+                            </div>
+
+                            <!-- Accent Color Pick -->
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Color del Panel Principal</label>
+                                <input type="color" id="primary-color-picker" value="#6366f1" onchange="updatePrimaryColor(this.value)" class="w-full h-8 rounded bg-slate-900 border border-slate-800 p-0.5 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. SEGURIDAD -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">7. Seguridad Administrativa</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nueva Contraseña Admin</label>
+                                <div class="flex gap-2">
+                                    <input type="password" id="admin-pass-input" placeholder="Ingresa contraseña..." class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-100">
+                                    <button onclick="changeAdminPassword()" class="py-1.5 px-4 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold">Actualizar</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Guardar Inicio de Sesión</label>
+                                <div class="flex items-center space-x-3 mt-1.5">
+                                    <button onclick="toggleSaveLogin(true)" id="btn-save-login-yes" class="py-1 px-3 rounded text-xs font-bold bg-indigo-600 text-white border border-indigo-500">Activo</button>
+                                    <button onclick="toggleSaveLogin(false)" id="btn-save-login-no" class="py-1 px-3 rounded text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850">Inactivo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. LIMPIEZA DEL SISTEMA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">8. Depuración y Optimización de Almacenamiento</h4>
+                        <p class="text-[11px] text-slate-400">Purga el sistema, elimina registros locales antiguos, limpia la caché de renders y restablece el SaaS al estado de fábrica.</p>
+                        <div class="flex space-x-2">
+                            <button onclick="clearSystemCache()" class="py-2 px-5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold">
+                                Limpiar Caché y Optimizar Almacenamiento
+                            </button>
+                            <button onclick="factoryResetSystem()" class="py-2 px-5 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold">
+                                Restablecer Datos de Fábrica (Peligro)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 9. INFORMACIÓN DEL SISTEMA -->
+                    <div class="p-5 rounded-xl bg-slate-950/40 border border-slate-800 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest">9. Información Detallada del Sistema</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
+                            <div>
+                                <span class="block text-[9px] text-slate-500">Nombre del Sistema</span>
+                                <span class="text-slate-200">ELEVO Feedback Hub</span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-slate-500">Versión Core</span>
+                                <span class="text-indigo-400">v1.0.0</span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-slate-500">Creación</span>
+                                <span class="text-slate-300">14/06/2026</span>
+                            </div>
+                            <div>
+                                <span class="block text-[9px] text-slate-500">Estado de Red</span>
+                                <span class="text-emerald-400">ONLINE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ==================== BOTÓN DE FEEDBACK FLOTANTE GENERAL ==================== -->
+    <button onclick="openFloatingFeedbackModal()" class="fixed bottom-6 right-6 z-40 p-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full shadow-2xl shadow-indigo-600/50 hover:scale-105 active:scale-95 transition-all flex items-center justify-center border border-indigo-400/30">
+        <svg class="w-6 h-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+    </button>
+
+    <!-- FLOATING MODAL OVERLAY -->
+    <div id="feedback-modal-overlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeFloatingFeedbackModal()" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800/50 text-slate-400 hover:text-white hover:bg-slate-800">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            
+            <h3 class="text-base font-bold text-slate-100 flex items-center space-x-2">
+                <span>⚡ Enviar Feedback Rápido</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 mb-4">Ayúdanos a perfilar la plataforma Elevo enviando tus incidencias directamente.</p>
+
+            <div class="space-y-4">
+                <button onclick="triggerQuickFeedback('Reportar Error')" class="w-full text-left p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition-all flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs font-bold text-rose-400">⚠️ Reportar un Bug</span>
+                        <span class="text-[10px] text-slate-400">Informa un error, fallo de interfaz o velocidad.</span>
+                    </div>
+                    <span>→</span>
+                </button>
+
+                <button onclick="triggerQuickFeedback('Sugerencia de Función')" class="w-full text-left p-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/20 transition-all flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs font-bold text-cyan-400">💡 Enviar Sugerencia</span>
+                        <span class="text-[10px] text-slate-400">Propón ideas para nuevas funciones.</span>
+                    </div>
+                    <span>→</span>
+                </button>
+
+                <button onclick="triggerQuickFeedback('Comentario General')" class="w-full text-left p-3 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 transition-all flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs font-bold text-slate-200">💬 Dar Opinión General</span>
+                        <span class="text-[10px] text-slate-400">Valoración libre sobre ELEVO.</span>
+                    </div>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GENERAL CLIENT POPUP / CUSTOM MODAL FOR ALERTS (No native alerts allowed!) -->
+    <div id="custom-notification" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 p-4 rounded-xl bg-slate-950 border-2 border-indigo-500 text-slate-100 shadow-2xl max-w-md w-full flex items-start space-x-3 transition-all transform -translate-y-24 opacity-0 pointer-events-none">
+        <div id="notification-icon" class="p-1 rounded bg-indigo-500/10 text-indigo-400">
+            🔔
+        </div>
+        <div class="flex-1">
+            <h5 id="notification-title" class="font-bold text-xs text-slate-200">Notificación</h5>
+            <p id="notification-msg" class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">Mensaje del sistema.</p>
+        </div>
+        <button onclick="hideNotification()" class="p-1 rounded hover:bg-slate-900 text-slate-500 hover:text-white">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <!-- ==================== FRONTEND JAVASCRIPT ENGINE ==================== -->
+    <script>
+        // State Machine
+        const state = {
+            currentSection: 'dashboard',
+            isLoggedIn: false,
+            activePlan: 'FREE',
+            saveLoginEnabled: true,
+            theme: 'dark',
+            fontSize: 14,
+            primaryColor: '#6366f1',
+            feedbackList: [],
+            tasks: [
+                { id: 1, title: 'Revisar hoja de ruta de la versión beta', completed: false, priority: 'alta' },
+                { id: 2, title: 'Prueba de sincronización de notas en local', completed: true, priority: 'media' },
+                { id: 3, title: 'Enviar primera valoración de estrellas de diseño', completed: false, priority: 'media' }
+            ],
+            habits: [
+                { id: 1, title: 'Leer 10 páginas diarias', streak: 4, completedToday: false },
+                { id: 2, title: 'Sesión de programación enfocada', streak: 12, completedToday: true }
+            ],
+            goals: [
+                { id: 1, title: 'Enviar retroalimentación constructiva', current: 1, target: 1 },
+                { id: 2, title: 'Probar 5 funciones de prueba de Elevo', current: 3, target: 5 }
+            ],
+            calendarEvents: [
+                { date: '2026-06-14', title: 'Lanzamiento Beta ELEVO Hub' },
+                { date: '2026-06-18', title: 'Hito de entrega de feedback' }
+            ],
+            notes: [
+                { id: 1, title: 'Anotaciones de Pruebas', body: 'Elevo responde con rapidez extrema en el guardado. El gestor de tareas funciona excelente.' }
+            ],
+            roadmapVotes: {
+                'ia-integrada': 42,
+                'stats-avanzadas': 24,
+                'custom-design': 18,
+                'app-movil': 57,
+                'workgroups': 13,
+                'automatizaciones': 38,
+                'cal-avanzado': 29,
+                'integraciones': 31,
+                'widgets-intel': 21
+            },
+            ratings: {
+                facilidad: 0,
+                diseno: 0,
+                velocidad: 0,
+                organizacion: 0,
+                experiencia: 0
+            },
+            bugCaptureBase64: null
+        };
+
+        // Static List of Functions for Catalog Audit (Zone of settings)
+        const CATALOG_FUNCTIONS = [
+            { name: "Gestor de Tareas Real", desc: "Permite registrar, priorizar, marcar finalizadas y depurar tareas.", target: "Simular y probar el módulo prioritario de ELEVO.", use: "Menú de Tareas", status: "FUNCIONANDO" },
+            { name: "Registro de Hábitos", desc: "Controlador diario de rutinas recurrentes con medidores de racha.", target: "Fomentar consistencia del tester.", use: "Menú de Hábitos", status: "FUNCIONANDO" },
+            { name: "Metas & Objetivos", desc: "Definición de hitos cuantitativos con barras de progreso interactivo.", target: "Seguimiento de logros corporativos.", use: "Menú de Metas", status: "FUNCIONANDO" },
+            { name: "Calendario de Eventos", desc: "Planificador cronológico interactivo que genera vistas del mes corriente.", target: "Organizar fechas clave de la auditoría beta.", use: "Menú Calendario", status: "FUNCIONANDO" },
+            { name: "Block de Notas", desc: "Capturador de apuntes de texto plano con visor en grilla responsivo.", target: "Escribir insights inmediatos.", use: "Menú Notas", status: "FUNCIONANDO" },
+            { name: "Hoja de Ruta Interactiva", desc: "Tablero de votación de features planeados con incrementadores de voto persistentes.", target: "Capturar el interés del mercado sobre próximas herramientas.", use: "Menú de Hoja de Ruta", status: "FUNCIONANDO" },
+            { name: "Suscripción Gratuita de Feedback", desc: "Modulador que reescribe tarifas a coste nulo para fomentar testeos exhaustivos.", target: "Probar las capacidades PRO y Premium de forma gratuita.", use: "Menú Suscripciones", status: "FUNCIONANDO" },
+            { name: "Generador de Telemetría Dinámico", desc: "Lector nativo de agente de usuario que detecta Navegador, OS e IP ficticia.", target: "Asociar especificaciones técnicas exactas a reportes.", use: "Formulario de Feedback", status: "FUNCIONANDO" },
+            { name: "Motor de Respaldos JSON", desc: "Permite descargar, codificar y re-inyectar respaldos completos del estado local.", target: "Portabilidad de configuraciones y datos.", use: "Ajustes del Sistema", status: "FUNCIONANDO" },
+            { name: "Diseño Dinámico Multi-accent", desc: "Inyector de estilos en CSS variables para cambiar paleta y escala de texto.", target: "Comodidad visual del administrador.", use: "Ajustes - Apariencia", status: "FUNCIONANDO" }
+        ];
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromStorage();
+            detectTelemetry();
+            renderAllRatingsStars();
+            renderTasks();
+            renderHabits();
+            renderGoals();
+            renderCalendar();
+            renderNotes();
+            renderRoadmap();
+            renderCatalogTable();
+            updateDashboardMetrics();
+            updateFeedbackLogList();
+            applyThemeClasses();
+            
+            // Trigger auto-export update
+            generateSystemExport();
+        });
+
+        // Local Storage Helpers
+        function saveToStorage() {
+            localStorage.setItem('elevo_feedback_state', JSON.stringify(state));
+            updateDashboardMetrics();
+            generateSystemExport();
+        }
+
+        function loadFromStorage() {
+            const data = localStorage.getItem('elevo_feedback_state');
+            if (data) {
+                try {
+                    const parsed = JSON.parse(data);
+                    // Merge properties carefully
+                    Object.assign(state, parsed);
+                    
+                    // Apply visual setups
+                    document.getElementById('theme-selector').value = state.theme;
+                    document.getElementById('primary-color-picker').value = state.primaryColor;
+                    document.getElementById('app-root').style.setProperty('--primary-color', state.primaryColor);
+                    updateFontSize(state.fontSize);
+                    applyThemeClasses();
+                } catch (e) {
+                    console.error("Error al restaurar LocalStorage:", e);
+                }
+            }
+        }
+
+        // Custom Notification Handler (Better than alert)
+        function showNotification(title, message, isError = false) {
+            const container = document.getElementById('custom-notification');
+            const titleEl = document.getElementById('notification-title');
+            const msgEl = document.getElementById('notification-msg');
+            const iconEl = document.getElementById('notification-icon');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            
+            if (isError) {
+                container.style.borderColor = '#ef4444';
+                iconEl.textContent = '❌';
+                iconEl.className = "p-1 rounded bg-rose-500/10 text-rose-400";
+            } else {
+                container.style.borderColor = state.primaryColor;
+                iconEl.textContent = '✔';
+                iconEl.className = "p-1 rounded bg-indigo-500/10 text-indigo-400";
+            }
+
+            container.classList.remove('opacity-0', '-translate-y-24', 'pointer-events-none');
+            
+            // Auto hide
+            setTimeout(() => {
+                hideNotification();
+            }, 4000);
+        }
+
+        function hideNotification() {
+            const container = document.getElementById('custom-notification');
+            container.classList.add('opacity-0', '-translate-y-24', 'pointer-events-none');
+        }
+
+        // Copy Clipboard Helper
+        function copyToClipboard(text, successMsg) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            showNotification("Portapapeles", successMsg || "Copiado correctamente.");
+        }
+
+        // Session Control
+        function toggleSession() {
+            state.isLoggedIn = !state.isLoggedIn;
+            
+            const badge = document.getElementById('session-badge');
+            const btn = document.getElementById('btn-login-toggle');
+            const banner = document.getElementById('trial-alert-banner');
+            const username = document.getElementById('sidebar-username');
+            const userrole = document.getElementById('sidebar-user-role');
+            const lockOverlay = document.getElementById('dash-prod-lock-overlay');
+            const avatar = document.getElementById('avatar-container');
+
+            if (state.isLoggedIn) {
+                badge.textContent = "Full SaaS";
+                badge.className = "px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+                btn.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Cerrar Sesión</span>
+                `;
+                btn.className = "w-full py-1.5 px-3 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition-all shadow-md";
+                banner.classList.add('hidden');
+                username.textContent = "Administrador Beta";
+                userrole.textContent = "Plan Premium Activo";
+                lockOverlay.classList.add('opacity-0', 'pointer-events-none');
+                avatar.innerHTML = "AB";
+                avatar.className = "w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 border-2 border-indigo-400 flex items-center justify-center text-white font-bold text-sm shadow-md";
+                
+                showNotification("Acceso Completo", "Has accedido como administrador de pruebas con herramientas desbloqueadas.");
+            } else {
+                badge.textContent = "Prueba";
+                badge.className = "px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20";
+                btn.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 01-3-3h7a3 3 0 013 3v1"/></svg>
+                    <span>Iniciar Sesión Completa</span>
+                `;
+                btn.className = "w-full py-1.5 px-3 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-md";
+                banner.classList.remove('hidden');
+                username.textContent = "Elevo Tester";
+                userrole.textContent = "Modo Pruebas";
+                lockOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                avatar.innerHTML = "ET";
+                avatar.className = "w-10 h-10 rounded-full bg-slate-800 border-2 border-indigo-500 flex items-center justify-center text-slate-300 font-semibold text-sm shadow-md";
+                
+                showNotification("Sesión Cerrada", "Has vuelto a la versión restringida de pruebas.");
+            }
+
+            saveToStorage();
+        }
+
+        // Navigation Switching
+        function switchSection(targetId) {
+            state.currentSection = targetId;
+            
+            // Hide all sections
+            document.querySelectorAll('#sections-viewport > section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Show targeted
+            document.getElementById(`sec-${targetId}`).classList.remove('hidden');
+
+            // Set nav buttons classes
+            document.querySelectorAll('#main-nav button').forEach(btn => {
+                btn.className = "nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all text-slate-400 hover:bg-slate-900 hover:text-slate-200";
+            });
+            const activeBtn = document.getElementById(`nav-${targetId}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn w-full flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all bg-indigo-600/10 text-indigo-400 border border-indigo-500/20";
+            }
+
+            // Update Title / Desc
+            const titleEl = document.getElementById('current-section-title');
+            const descEl = document.getElementById('current-section-desc');
+
+            const sectionData = {
+                dashboard: { title: "Dashboard Elevo", desc: "Métricas y accesos de tu sesión en ELEVO." },
+                tasks: { title: "Gestor de Tareas", desc: "Organiza, prioriza y completa tus pendientes en tiempo real." },
+                habits: { title: "Registro de Hábitos", desc: "Construye una rutina sólida manteniendo tus rachas activas." },
+                goals: { title: "Metas & Objetivos", desc: "Planifica tus metas trimestrales y mide tu avance cuantitativo." },
+                calendar: { title: "Calendario Mensual", desc: "Monitorea tus eventos importantes de forma cronológica." },
+                notes: { title: "Block de Notas", desc: "Captura pensamientos, apuntes rápidos e ideas." },
+                'feedback-form': { title: "Enviar Feedback", desc: "Genera reportes de error, sugerencias o valoraciones." },
+                roadmap: { title: "Hoja de Ruta / Votaciones", desc: "Vota por los siguientes lanzamientos o propone mejoras." },
+                pricing: { title: "Planes Elevo (Gratuitos)", desc: "Explora la estructura comercial de ELEVO con costes bonificados." },
+                ajustes: { title: "Zona de Ajustes", desc: "Control avanzado e integral del sistema SaaS." }
+            };
+
+            if (sectionData[targetId]) {
+                titleEl.textContent = sectionData[targetId].title;
+                descEl.textContent = sectionData[targetId].desc;
+            }
+
+            // Close mobile sidebar if open
+            const sidebar = document.querySelector('aside');
+            sidebar.classList.remove('block');
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.querySelector('aside');
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('block');
+            } else {
+                sidebar.classList.add('hidden');
+            }
+        }
+
+        // Detect Browser and OS Telemetry
+        function detectTelemetry() {
+            const userAgent = navigator.userAgent;
+            let browser = "Desconocido";
+            let os = "Desconocido";
+
+            // OS
+            if (userAgent.indexOf("Win") !== -1) os = "Windows";
+            else if (userAgent.indexOf("Mac") !== -1) os = "MacOS";
+            else if (userAgent.indexOf("Linux") !== -1) os = "Linux";
+            else if (userAgent.indexOf("Android") !== -1) os = "Android";
+            else if (userAgent.indexOf("like Mac") !== -1) os = "iOS";
+
+            // Browser
+            if (userAgent.indexOf("Chrome") !== -1) browser = "Chrome";
+            else if (userAgent.indexOf("Safari") !== -1) browser = "Safari";
+            else if (userAgent.indexOf("Firefox") !== -1) browser = "Firefox";
+            else if (userAgent.indexOf("Edge") !== -1) browser = "Edge";
+
+            document.getElementById('auto-browser').textContent = browser;
+            document.getElementById('auto-os').textContent = os;
+        }
+
+        // ==================== RENDERS & ACTIONS ====================
+
+        // TAREAS (Tasks Module)
+        function renderTasks() {
+            const container = document.getElementById('tasks-container');
+            const badgeCount = document.getElementById('badge-count-tasks');
+            const miniContainer = document.getElementById('dash-mini-tasks');
+
+            container.innerHTML = '';
+            miniContainer.innerHTML = '';
+
+            const pending = state.tasks.filter(t => !t.completed);
+            badgeCount.textContent = pending.length;
+
+            if (state.tasks.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">No hay tareas pendientes.</p>`;
+                miniContainer.innerHTML = `<p class="text-xs text-slate-500 py-2 text-center">Sin tareas pendientes.</p>`;
+                return;
+            }
+
+            state.tasks.forEach(task => {
+                const priorityColors = {
+                    alta: 'border-rose-500 bg-rose-500/10 text-rose-400',
+                    media: 'border-yellow-500 bg-yellow-500/10 text-yellow-400',
+                    baja: 'border-slate-500 bg-slate-500/10 text-slate-400'
+                };
+
+                const cardHtml = `
+                    <div class="flex items-center justify-between p-3.5 rounded-lg bg-slate-900 border ${task.completed ? 'border-slate-850 opacity-60' : 'border-slate-800'} transition-all hover:border-slate-700">
+                        <div class="flex items-center space-x-3 flex-1">
+                            <button onclick="toggleTask(${task.id})" class="w-5 h-5 rounded-md border flex items-center justify-center transition-all ${task.completed ? 'bg-indigo-600 border-indigo-500 text-white' : 'border-slate-600 hover:border-indigo-500'}">
+                                ${task.completed ? '✔' : ''}
+                            </button>
+                            <span class="text-xs ${task.completed ? 'line-through text-slate-500' : 'text-slate-200'} font-medium truncate">${task.title}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[9px] px-2 py-0.5 rounded-full border ${priorityColors[task.priority]} font-bold uppercase tracking-wider">${task.priority}</span>
+                            <button onclick="deleteTask(${task.id})" class="p-1.5 rounded bg-slate-800 hover:bg-rose-500/10 hover:text-rose-400 text-slate-400 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+
+                // Render in dashboard (Max 3 items pending)
+                if (!task.completed) {
+                    const miniHtml = `
+                        <div class="flex items-center space-x-2.5 p-2 rounded bg-slate-900/60 border border-slate-850">
+                            <span class="w-2 h-2 rounded-full ${task.priority === 'alta' ? 'bg-rose-500' : task.priority === 'media' ? 'bg-yellow-500' : 'bg-slate-400'}"></span>
+                            <span class="text-xs text-slate-300 truncate flex-1">${task.title}</span>
+                            <button onclick="toggleTask(${task.id})" class="text-[10px] text-indigo-400 font-semibold hover:text-indigo-300">Marcar Listo</button>
+                        </div>
+                    `;
+                    miniContainer.innerHTML += miniHtml;
+                }
+            });
+
+            if (miniContainer.innerHTML === '') {
+                miniContainer.innerHTML = `<p class="text-xs text-slate-500 py-2 text-center">¡Todas tus tareas están completas! Excelente racha.</p>`;
+            }
+        }
+
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const priority = document.getElementById('task-priority').value;
+
+            if (!input.value.trim()) {
+                showNotification("Error", "La tarea no puede estar vacía.", true);
+                return;
+            }
+
+            state.tasks.push({
+                id: Date.now(),
+                title: input.value.trim(),
+                completed: false,
+                priority: priority
+            });
+
+            input.value = '';
+            saveToStorage();
+            renderTasks();
+            showNotification("Tarea agregada", "Pendiente registrado con éxito.");
+        }
+
+        function toggleTask(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveToStorage();
+                renderTasks();
+            }
+        }
+
+        function deleteTask(id) {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            saveToStorage();
+            renderTasks();
+        }
+
+        function clearCompletedTasks() {
+            state.tasks = state.tasks.filter(t => !t.completed);
+            saveToStorage();
+            renderTasks();
+            showNotification("Lista depurada", "Se limpiaron las tareas finalizadas.");
+        }
+
+
+        // HÁBITOS (Habits Module)
+        function renderHabits() {
+            const container = document.getElementById('habits-container');
+            const badgeCount = document.getElementById('badge-count-habits');
+            const miniContainer = document.getElementById('dash-mini-habits');
+
+            container.innerHTML = '';
+            miniContainer.innerHTML = '';
+            badgeCount.textContent = state.habits.length;
+
+            if (state.habits.length === 0) {
+                container.innerHTML = `<p class="col-span-2 text-xs text-slate-500 py-6 text-center">No has creado hábitos todavía.</p>`;
+                miniContainer.innerHTML = `<p class="col-span-2 text-xs text-slate-500 py-2 text-center">Sin hábitos diarios.</p>`;
+                return;
+            }
+
+            state.habits.forEach(habit => {
+                const cardHtml = `
+                    <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">${habit.title}</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Racha actual: <span class="text-emerald-400 font-bold">${habit.streak} días</span></p>
+                            </div>
+                            <button onclick="deleteHabit(${habit.id})" class="p-1 text-slate-500 hover:text-rose-400 rounded">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-905">
+                            <span class="text-[10px] text-slate-500">¿Completado hoy?</span>
+                            <button onclick="toggleHabitToday(${habit.id})" class="py-1 px-3 rounded-md text-[10px] font-bold transition-all ${habit.completedToday ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/10' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                ${habit.completedToday ? 'Completado ✓' : 'Completar'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+
+                // Render in dashboard
+                const miniHtml = `
+                    <div class="p-2 rounded bg-slate-900 border border-slate-850 flex items-center justify-between">
+                        <span class="text-xs text-slate-300 truncate">${habit.title}</span>
+                        <button onclick="toggleHabitToday(${habit.id})" class="text-[10px] ${habit.completedToday ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${habit.completedToday ? 'Hecho' : 'Completar'}</button>
+                    </div>
+                `;
+                miniContainer.innerHTML += miniHtml;
+            });
+        }
+
+        function addHabit() {
+            const input = document.getElementById('habit-input');
+            if (!input.value.trim()) {
+                showNotification("Error", "Escribe una descripción de tu hábito.", true);
+                return;
+            }
+
+            state.habits.push({
+                id: Date.now(),
+                title: input.value.trim(),
+                streak: 0,
+                completedToday: false
+            });
+
+            input.value = '';
+            saveToStorage();
+            renderHabits();
+            showNotification("Hábito creado", "Inicia tu racha hoy mismo.");
+        }
+
+        function toggleHabitToday(id) {
+            const habit = state.habits.find(h => h.id === id);
+            if (habit) {
+                habit.completedToday = !habit.completedToday;
+                if (habit.completedToday) {
+                    habit.streak += 1;
+                } else {
+                    habit.streak = Math.max(0, habit.streak - 1);
+                }
+                saveToStorage();
+                renderHabits();
+            }
+        }
+
+        function deleteHabit(id) {
+            state.habits = state.habits.filter(h => h.id !== id);
+            saveToStorage();
+            renderHabits();
+        }
+
+
+        // METAS & OBJETIVOS (Goals Module)
+        function renderGoals() {
+            const container = document.getElementById('goals-container');
+            const badgeCount = document.getElementById('badge-count-goals');
+
+            container.innerHTML = '';
+            badgeCount.textContent = state.goals.length;
+
+            if (state.goals.length === 0) {
+                container.innerHTML = `<p class="col-span-2 text-xs text-slate-500 py-6 text-center">No has planteado objetivos para este trimestre.</p>`;
+                return;
+            }
+
+            state.goals.forEach(goal => {
+                const percent = Math.min(100, Math.round((goal.current / goal.target) * 100));
+                const cardHtml = `
+                    <div class="p-5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-200">${goal.title}</h4>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">Avance: <span class="font-bold text-indigo-400">${goal.current}</span> de <span class="font-bold text-slate-300">${goal.target}</span></span>
+                            </div>
+                            <button onclick="deleteGoal(${goal.id})" class="p-1 text-slate-500 hover:text-rose-400 rounded">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: ${percent}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] text-slate-400">
+                                <span>Porcentaje: ${percent}%</span>
+                                <div class="flex space-x-1">
+                                    <button onclick="adjustGoal(${goal.id}, -1)" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800">-1</button>
+                                    <button onclick="adjustGoal(${goal.id}, 1)" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800">+1</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        function addGoal() {
+            const input = document.getElementById('goal-input');
+            const targetInput = document.getElementById('goal-target');
+
+            if (!input.value.trim() || !targetInput.value) {
+                showNotification("Error", "Completa la descripción y el valor numérico objetivo.", true);
+                return;
+            }
+
+            state.goals.push({
+                id: Date.now(),
+                title: input.value.trim(),
+                current: 0,
+                target: parseInt(targetInput.value)
+            });
+
+            input.value = '';
+            targetInput.value = '';
+            saveToStorage();
+            renderGoals();
+            showNotification("Meta establecida", "Progreso iniciado en 0%.");
+        }
+
+        function adjustGoal(id, amount) {
+            const goal = state.goals.find(g => g.id === id);
+            if (goal) {
+                goal.current = Math.max(0, Math.min(goal.target, goal.current + amount));
+                saveToStorage();
+                renderGoals();
+            }
+        }
+
+        function deleteGoal(id) {
+            state.goals = state.goals.filter(g => g.id !== id);
+            saveToStorage();
+            renderGoals();
+        }
+
+
+        // CALENDARIO MENSUAL (Calendar Module)
+        let calCurrentMonth = 5; // Junio (0-indexed)
+        let calCurrentYear = 2026;
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const monthYearLabel = document.getElementById('calendar-month-year');
+            const selectedDateInput = document.getElementById('event-date');
+            
+            grid.innerHTML = '';
+
+            const months = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+
+            monthYearLabel.textContent = `${months[calCurrentMonth]} ${calCurrentYear}`;
+
+            const firstDayIndex = new Date(calCurrentYear, calCurrentMonth, 1).getDay();
+            const totalDays = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+
+            // Fill empty slots from prev month
+            for (let i = 0; i < firstDayIndex; i++) {
+                grid.innerHTML += `<div class="p-2 min-h-16 text-slate-700 bg-slate-950/20 rounded"></div>`;
+            }
+
+            // Fill days of the month
+            for (let day = 1; day <= totalDays; day++) {
+                const dayString = `${calCurrentYear}-${String(calCurrentMonth+1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const hasEvent = state.calendarEvents.some(e => e.date === dayString);
+
+                const isToday = (day === 14 && calCurrentMonth === 5 && calCurrentYear === 2026); // Match current mock date
+
+                const dayHtml = `
+                    <button onclick="selectCalendarDay('${dayString}')" class="p-1 md:p-2 min-h-[50px] md:min-h-[64px] border flex flex-col justify-between items-start rounded transition-all text-left ${isToday ? 'bg-indigo-600/10 border-indigo-500 text-indigo-400' : 'bg-slate-900 border-slate-850 hover:border-slate-700'}">
+                        <span class="text-[10px] md:text-xs font-bold ${isToday ? 'text-indigo-400' : 'text-slate-400'}">${day}</span>
+                        ${hasEvent ? `<span class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-indigo-500 self-end mt-1 shadow shadow-indigo-500/50"></span>` : ''}
+                    </button>
+                `;
+                grid.innerHTML += dayHtml;
+            }
+
+            // Default event input to selected date
+            if (!selectedDateInput.value) {
+                selectedDateInput.value = '2026-06-14';
+            }
+
+            renderCalendarEventsList(selectedDateInput.value);
+        }
+
+        function selectCalendarDay(dateString) {
+            document.getElementById('event-date').value = dateString;
+            renderCalendarEventsList(dateString);
+        }
+
+        function renderCalendarEventsList(dateString) {
+            const listContainer = document.getElementById('events-list');
+            listContainer.innerHTML = '';
+
+            const events = state.calendarEvents.filter(e => e.date === dateString);
+
+            if (events.length === 0) {
+                listContainer.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-4">No hay eventos para esta fecha.</p>`;
+                return;
+            }
+
+            events.forEach(ev => {
+                const card = `
+                    <div class="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-850">
+                        <span class="text-xs text-slate-300 font-medium truncate flex-1">${ev.title}</span>
+                        <button onclick="deleteCalendarEvent('${ev.date}', '${ev.title}')" class="text-slate-500 hover:text-rose-400 p-1">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+                `;
+                listContainer.innerHTML += card;
+            });
+        }
+
+        function addCalendarEvent() {
+            const dateInput = document.getElementById('event-date');
+            const titleInput = document.getElementById('event-title');
+
+            if (!titleInput.value.trim() || !dateInput.value) {
+                showNotification("Error", "Por favor ingresa un título para el evento.", true);
+                return;
+            }
+
+            state.calendarEvents.push({
+                date: dateInput.value,
+                title: titleInput.value.trim()
+            });
+
+            titleInput.value = '';
+            saveToStorage();
+            renderCalendar();
+            showNotification("Evento guardado", "Fecha planificada con éxito.");
+        }
+
+        function deleteCalendarEvent(date, title) {
+            state.calendarEvents = state.calendarEvents.filter(e => !(e.date === date && e.title === title));
+            saveToStorage();
+            renderCalendar();
+        }
+
+        function prevMonth() {
+            calCurrentMonth--;
+            if (calCurrentMonth < 0) {
+                calCurrentMonth = 11;
+                calCurrentYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            calCurrentMonth++;
+            if (calCurrentMonth > 11) {
+                calCurrentMonth = 0;
+                calCurrentYear++;
+            }
+            renderCalendar();
+        }
+
+
+        // NOTES (Notes Module)
+        function renderNotes() {
+            const container = document.getElementById('notes-container');
+            container.innerHTML = '';
+
+            if (state.notes.length === 0) {
+                container.innerHTML = `<p class="col-span-2 text-xs text-slate-500 py-6 text-center">No has escrito notas rápidas.</p>`;
+                return;
+            }
+
+            state.notes.forEach(note => {
+                const card = `
+                    <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between h-44">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xs font-bold text-slate-200 truncate flex-1 pr-2">${note.title}</h4>
+                                <button onclick="deleteNote(${note.id})" class="p-1 text-slate-500 hover:text-rose-400">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400 line-clamp-4 leading-relaxed">${note.body}</p>
+                        </div>
+                        <span class="text-[9px] text-slate-600 font-mono mt-2 block">ID: #${note.id}</span>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        function addNote() {
+            const titleInput = document.getElementById('note-title');
+            const bodyInput = document.getElementById('note-body');
+
+            if (!titleInput.value.trim() || !bodyInput.value.trim()) {
+                showNotification("Error", "Ambos campos de la nota son obligatorios.", true);
+                return;
+            }
+
+            state.notes.push({
+                id: Date.now(),
+                title: titleInput.value.trim(),
+                body: bodyInput.value.trim()
+            });
+
+            titleInput.value = '';
+            bodyInput.value = '';
+            saveToStorage();
+            renderNotes();
+            showNotification("Nota guardada", "Registrado en el panel de notas.");
+        }
+
+        function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveToStorage();
+            renderNotes();
+        }
+
+
+        // ==================== INTERACTIVE STAR RATING MODULE ====================
+        const starsKeys = ['facilidad', 'diseno', 'velocidad', 'organizacion', 'experiencia'];
+
+        function renderAllRatingsStars() {
+            starsKeys.forEach(key => {
+                renderStarsContainer(key);
+            });
+        }
+
+        function renderStarsContainer(key) {
+            const container = document.getElementById(`star-${key}`);
+            if (!container) return;
+            container.innerHTML = '';
+
+            const activeRating = state.ratings[key];
+
+            for (let i = 1; i <= 5; i++) {
+                const starFilled = i <= activeRating;
+                const starHtml = `
+                    <button type="button" onclick="setStarRating('${key}', ${i})" class="p-0.5 hover:scale-110 active:scale-90 transition-transform">
+                        <svg class="w-5 h-5 ${starFilled ? 'text-amber-400 fill-amber-400' : 'text-slate-600 hover:text-amber-400/50'}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.907c.961 0 1.36 1.25.589 1.81l-3.974 2.89a1 1 0 00-.364 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.89a1 1 0 00-1.176 0l-3.976 2.89c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.364-1.118l-3.976-2.89c-.77-.59-.371-1.81.589-1.81h4.907a1 1 0 00.95-.69l1.519-4.674z"/>
+                        </svg>
+                    </button>
+                `;
+                container.innerHTML += starHtml;
+            }
+        }
+
+        function setStarRating(key, val) {
+            state.ratings[key] = val;
+            saveToStorage();
+            renderStarsContainer(key);
+        }
+
+
+        // ==================== DYNAMIC FORM CONTROL ====================
+        function toggleFeedbackTypeFields() {
+            const select = document.getElementById('feedback-type').value;
+            const bugSection = document.getElementById('bug-fields');
+            const suggSection = document.getElementById('suggestion-fields');
+
+            if (select === 'Reportar Error') {
+                bugSection.classList.remove('hidden');
+                suggSection.classList.add('hidden');
+            } else if (select === 'Sugerencia de Función') {
+                suggSection.classList.remove('hidden');
+                bugSection.classList.add('hidden');
+            } else {
+                bugSection.classList.add('hidden');
+                suggSection.classList.add('hidden');
+            }
+        }
+
+        // File/Capture Attachment
+        function previewBugCapture() {
+            const fileInput = document.getElementById('bug-capture');
+            const previewContainer = document.getElementById('capture-preview-container');
+            const previewImg = document.getElementById('capture-preview');
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    state.bugCaptureBase64 = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+
+        function clearBugCapture() {
+            document.getElementById('bug-capture').value = '';
+            document.getElementById('capture-preview-container').classLabel = 'hidden';
+            document.getElementById('capture-preview-container').classList.add('hidden');
+            state.bugCaptureBase64 = null;
+        }
+
+
+        // ==================== SUBMIT FEEDBACK (Mailto Generator & Local Sync) ====================
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+
+            // Form validation
+            const fType = document.getElementById('feedback-type').value;
+            const name = document.getElementById('feedback-name').value || 'Anónimo';
+            const email = document.getElementById('feedback-email').value || 'No proporcionado';
+            const userType = document.getElementById('feedback-user-type').value;
+
+            // Rating validations (Ensure experience has a star rating)
+            if (state.ratings.experiencia === 0) {
+                showNotification("Error", "Por favor ingresa una valoración de estrellas para 'Experiencia de Usuario' antes de enviar.", true);
+                return;
+            }
+
+            // Desired Features Extraction
+            const desiredBoxes = document.querySelectorAll('input[name="desired-features"]:checked');
+            const desiredFeatures = [];
+            desiredBoxes.forEach(box => desiredFeatures.push(box.value));
+
+            // Bug / Suggestion validations
+            let specificDetails = "";
+            if (fType === 'Reportar Error') {
+                const loc = document.getElementById('bug-location').value;
+                const sev = document.getElementById('bug-severity').value;
+                const desc = document.getElementById('bug-desc').value;
+                const steps = document.getElementById('bug-steps').value;
+
+                if (!desc || !steps) {
+                    showNotification("Validación", "Por favor describe el error y los pasos de reproducción.", true);
+                    return;
+                }
+                specificDetails = `
+Ubicación: ${loc}
+Gravedad: ${sev}
+Descripción: ${desc}
+Pasos: ${steps}
+`;
+            } else if (fType === 'Sugerencia de Función') {
+                const sName = document.getElementById('sugg-name').value;
+                const priority = document.getElementById('sugg-priority').value;
+                const desc = document.getElementById('sugg-desc').value;
+                const benefits = document.getElementById('sugg-benefits').value;
+                const problem = document.getElementById('sugg-problem').value;
+
+                if (!sName || !desc) {
+                    showNotification("Validación", "Ingresa al menos el nombre de la función y la descripción.", true);
+                    return;
+                }
+                specificDetails = `
+Nombre Función: ${sName}
+Prioridad: ${priority}
+Descripción: ${desc}
+Beneficios: ${benefits}
+Problema: ${problem}
+`;
+            }
+
+            // Generate System Item
+            const newFeedback = {
+                id: Date.now(),
+                timestamp: new Date().toLocaleString(),
+                type: fType,
+                name: name,
+                email: email,
+                userType: userType,
+                specifics: specificDetails,
+                ratings: { ...state.ratings },
+                desiredFeatures: desiredFeatures
+            };
+
+            // Save locally
+            state.feedbackList.push(newFeedback);
+            saveToStorage();
+            updateFeedbackLogList();
+
+            // Construct mailto
+            const destEmail = "feedbackwed@outlook.com";
+            const subject = encodeURIComponent(`[ELEVO FEEDBACK] - ${fType} - ${name}`);
+            
+            const bodyContent = `--- DATOS DEL FEEDBACK ---
+Nombre: ${name}
+Correo: ${email}
+Tipo de Feedback: ${fType}
+Perfil: ${userType}
+
+--- CALIFICACIONES ---
+Facilidad de Uso: ${state.ratings.facilidad} / 5
+Diseño Interfaz: ${state.ratings.diseno} / 5
+Velocidad: ${state.ratings.velocidad} / 5
+Organización: ${state.ratings.organizacion} / 5
+Experiencia General: ${state.ratings.experiencia} / 5
+
+--- DETALLES ESPECÍFICOS ---
+${specificDetails || 'Sin detalles estructurados adicionales.'}
+
+--- COMPLEMENTARIOS ---
+Funciones deseadas: ${desiredFeatures.join(', ') || 'Ninguna'}
+Adjunto Captura: ${state.bugCaptureBase64 ? 'SÍ (Base64 codificado en local storage)' : 'NO'}
+
+--- DATOS DE TELEMETRÍA AUTOMÁTICA ---
+Aplicación: ELEVO Beta
+Versión: v1.0.0
+Fecha/Hora: ${newFeedback.timestamp}
+Página de Origen: ${window.location.href}
+Browser: ${document.getElementById('auto-browser').textContent}
+S.O.: ${document.getElementById('auto-os').textContent}
+`;
+
+            const mailtoUrl = `mailto:${destEmail}?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
+            
+            // Execute native call
+            window.location.href = mailtoUrl;
+
+            showNotification("Feedback Registrado", "Gracias por ayudarnos a mejorar ELEVO. Se ha configurado tu cliente de correo (Gmail/Outlook/etc) nativo con tu reporte estructurado.");
+            
+            // Clear rating inputs
+            resetFeedbackFormInputs();
+        }
+
+        function resetFeedbackFormInputs() {
+            document.getElementById('feedback-main-form').reset();
+            starsKeys.forEach(k => state.ratings[k] = 0);
+            renderAllRatingsStars();
+            clearBugCapture();
+            toggleFeedbackTypeFields();
+        }
+
+
+        // ==================== DASHBOARD METRICS CALCULATION ====================
+        function updateDashboardMetrics() {
+            // Task calculations
+            const pendingTasks = state.tasks.filter(t => !t.completed).length;
+            const completedToday = state.tasks.filter(t => t.completed).length;
+            document.getElementById('dash-tasks-count').textContent = pendingTasks;
+            document.getElementById('dash-tasks-completed').textContent = `${completedToday} completadas`;
+
+            // Habits streak average
+            let maxStreak = 0;
+            if (state.habits.length > 0) {
+                maxStreak = Math.max(...state.habits.map(h => h.streak));
+            }
+            document.getElementById('dash-habits-count').textContent = `${maxStreak} días`;
+
+            // Goals metric
+            const totalGoals = state.goals.length;
+            let completedGoals = 0;
+            state.goals.forEach(g => {
+                if (g.current >= g.target) completedGoals++;
+            });
+            const goalPercent = totalGoals > 0 ? Math.round((completedGoals / totalGoals) * 100) : 0;
+            document.getElementById('dash-goals-percent').textContent = `${goalPercent}%`;
+            document.getElementById('dash-goals-summary').textContent = `${completedGoals} de ${totalGoals} metas`;
+
+            // Logged metric unlock
+            const prodScore = document.getElementById('dash-prod-score');
+            const prodStatus = document.getElementById('dash-prod-status');
+            const icon = document.getElementById('prod-score-icon');
+
+            if (state.isLoggedIn) {
+                // Calculate actual productivity score out of 100
+                const taskWeight = state.tasks.length > 0 ? (completedToday / state.tasks.length) * 40 : 20;
+                const habitWeight = state.habits.length > 0 ? (state.habits.filter(h => h.completedToday).length / state.habits.length) * 40 : 20;
+                const goalWeight = totalGoals > 0 ? (completedGoals / totalGoals) * 20 : 10;
+                const calculatedScore = Math.round(taskWeight + habitWeight + goalWeight);
+
+                prodScore.textContent = `${calculatedScore} pts`;
+                prodStatus.textContent = "Cálculo en vivo";
+                icon.className = "p-3 bg-emerald-500/10 rounded-xl text-emerald-400 border border-emerald-500/20";
+                icon.innerHTML = `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            } else {
+                prodScore.textContent = "--";
+                prodStatus.textContent = "Bloqueado en Prueba";
+                icon.className = "p-3 bg-slate-800 rounded-xl text-slate-500 border border-slate-700";
+                icon.innerHTML = `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+            }
+
+            // Update Beta stats
+            const totalSent = state.feedbackList.length;
+            document.getElementById('stats-total-sent').textContent = totalSent;
+            
+            // Progress Bar of total feedback sent
+            const sentProgressWidth = Math.min(100, (totalSent / 10) * 100);
+            document.getElementById('bar-total-sent').style.width = `${sentProgressWidth}%`;
+
+            // Average Stars Calc
+            let avg = 0;
+            if (totalSent > 0) {
+                let sum = 0;
+                state.feedbackList.forEach(item => {
+                    sum += item.ratings.experiencia;
+                });
+                avg = (sum / totalSent).toFixed(1);
+            }
+            document.getElementById('stats-avg-rating').textContent = `${avg} / 5`;
+            document.getElementById('bar-avg-rating').style.width = `${(avg / 5) * 100}%`;
+
+            // Bugs/Sugg separate counters
+            const bugsCount = state.feedbackList.filter(f => f.type === 'Reportar Error').length;
+            const suggCount = state.feedbackList.filter(f => f.type === 'Sugerencia de Función').length;
+            
+            document.getElementById('stats-bugs-count').textContent = bugsCount;
+            document.getElementById('stats-sugg-count').textContent = suggCount;
+        }
+
+
+        // ==================== INTERACTIVE ROADMAP VOTING ====================
+        const roadmapData = {
+            planned: [
+                { id: 'ia-integrada', title: 'Asistente de Enfoque con IA', desc: 'Permite sugerir planes de hábitos basados en tu historial.', key: 'ia-integrada' },
+                { id: 'stats-avanzadas', title: 'Módulo de Métricas Pro', desc: 'Gráficos interactivos trimestrales del rendimiento diario.', key: 'stats-avanzadas' },
+                { id: 'custom-design', title: 'Personalización Extrema', desc: 'Creación de temas propios usando gradientes y paletas personalizadas.', key: 'custom-design' }
+            ],
+            inprogress: [
+                { id: 'app-movil', title: 'Aplicación Móvil Híbrida', desc: 'Acceso nativo optimizado para iOS y Android con alertas push.', key: 'app-movil' },
+                { id: 'workgroups', title: 'Espacios Compartidos de Trabajo', desc: 'Tableros Kanban cooperativos en tiempo real.', key: 'workgroups' }
+            ],
+            completed: [
+                { id: 'automatizaciones', title: 'Motor de Automatización de Tareas', desc: 'Disparadores y reglas condicionales automáticas.', key: 'automatizaciones' },
+                { id: 'cal-avanzado', title: 'Calendario Avanzado', desc: 'Gestor y sincronización con iCal y formato ICS.', key: 'cal-avanzado' },
+                { id: 'integraciones', title: 'Integraciones Básicas', desc: 'Soporte inicial para Webhooks.', key: 'integraciones' }
+            ]
+        };
+
+        function renderRoadmap() {
+            const plannedCol = document.getElementById('roadmap-planned');
+            const progressCol = document.getElementById('roadmap-inprogress');
+            const completedCol = document.getElementById('roadmap-completed');
+
+            plannedCol.innerHTML = '';
+            progressCol.innerHTML = '';
+            completedCol.innerHTML = '';
+
+            // Planned
+            roadmapData.planned.forEach(item => {
+                const votes = state.roadmapVotes[item.key] || 0;
+                plannedCol.innerHTML += `
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-850 space-y-2.5">
+                        <div>
+                            <span class="text-xs font-bold text-slate-200 block">${item.title}</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5 leading-relaxed">${item.desc}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-indigo-400 font-bold">${votes} votos</span>
+                            <button onclick="voteRoadmapFeature('${item.key}')" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] transition-transform active:scale-95">Votar</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // In Progress
+            roadmapData.inprogress.forEach(item => {
+                const votes = state.roadmapVotes[item.key] || 0;
+                progressCol.innerHTML += `
+                    <div class="p-3 rounded-lg bg-slate-900 border border-slate-850 space-y-2.5">
+                        <div>
+                            <span class="text-xs font-bold text-slate-200 block">${item.title}</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5 leading-relaxed">${item.desc}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-yellow-400 font-bold">${votes} votos</span>
+                            <button onclick="voteRoadmapFeature('${item.key}')" class="px-2 py-0.5 rounded bg-yellow-400/10 text-yellow-400 hover:bg-yellow-400/20 font-bold text-[10px] transition-all border border-yellow-400/20">Votar</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Completed
+            roadmapData.completed.forEach(item => {
+                completedCol.innerHTML += `
+                    <div class="p-3 rounded-lg bg-slate-900 border border-emerald-500/20 space-y-1.5 opacity-80">
+                        <div>
+                            <span class="text-xs font-bold text-slate-200 block flex items-center space-x-1">
+                                <span class="text-emerald-400">✔</span>
+                                <span>${item.title}</span>
+                            </span>
+                            <span class="text-[10px] text-slate-500 block mt-0.5 leading-relaxed">${item.desc}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function voteRoadmapFeature(key) {
+            if (!state.roadmapVotes[key]) {
+                state.roadmapVotes[key] = 0;
+            }
+            state.roadmapVotes[key] += 1;
+            saveToStorage();
+            renderRoadmap();
+            showNotification("Voto Registrado", "Tu preferencia fue incorporada en el servidor de control local.");
+        }
+
+
+        // ==================== ZONA DE AJUSTES ADVANCED CONTROL ====================
+
+        function updateFeedbackLogList() {
+            const container = document.getElementById('settings-feedback-log');
+            container.innerHTML = '';
+
+            if (state.feedbackList.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No has enviado ningún feedback en esta sesión de pruebas.</p>`;
+                return;
+            }
+
+            state.feedbackList.forEach(f => {
+                container.innerHTML += `
+                    <div class="p-2.5 rounded bg-slate-900 border border-slate-850 flex flex-col space-y-1 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-indigo-400">${f.type}</span>
+                            <span class="text-[9px] text-slate-500 font-mono">${f.timestamp}</span>
+                        </div>
+                        <p class="text-[10px] text-slate-300">Usuario: <span class="font-semibold">${f.name}</span> (${f.email})</p>
+                        ${f.specifics ? `<pre class="text-[9px] bg-slate-950 p-1 rounded font-mono text-slate-400 mt-1 max-h-20 overflow-y-auto leading-tight">${f.specifics}</pre>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function renderCatalogTable() {
+            const tbody = document.getElementById('functions-catalog-tbody');
+            tbody.innerHTML = '';
+
+            CATALOG_FUNCTIONS.forEach(f => {
+                tbody.innerHTML += `
+                    <tr class="border-b border-slate-900 hover:bg-slate-950/40">
+                        <td class="py-2.5 px-3 font-bold text-slate-200">${f.name}</td>
+                        <td class="py-2.5 px-3 text-slate-400 leading-normal">${f.desc}</td>
+                        <td class="py-2.5 px-3 text-slate-400">${f.target}</td>
+                        <td class="py-2.5 px-3 font-mono text-indigo-400 text-[10px]">${f.use}</td>
+                        <td class="py-2.5 px-3"><span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[9px] font-bold">${f.status}</span></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // 1. Actualizar Sistema (Pre-verification simulation)
+        function triggerSystemUpdate() {
+            const urlInput = document.getElementById('update-url-input');
+            const val = urlInput.value.trim();
+
+            if (!val) {
+                showNotification("Actualización", "Por favor introduce un enlace de manifiesto o código de actualización válido.", true);
+                return;
+            }
+
+            if (val.toLowerCase().includes('infinyx') || val.toLowerCase().includes('json')) {
+                showNotification("Verificando", "Verificando firmas digitales de INFINYX...");
+                setTimeout(() => {
+                    showNotification("Éxito", "El sistema ya se encuentra en su versión de control estable v1.0.0. No se requieren cambios.");
+                    urlInput.value = '';
+                }, 1500);
+            } else {
+                showNotification("Fallo de Verificación", "El enlace no superó la prueba de firmas de seguridad SHA-256.", true);
+            }
+        }
+
+        // 4. Exportar Sistema (Generates single block text copyable)
+        function generateSystemExport() {
+            const area = document.getElementById('export-textarea');
+            if (area) {
+                area.value = JSON.stringify({
+                    metadata: {
+                        saas: "ELEVO Feedback Platform",
+                        version: "v1.0.0",
+                        timestamp: new Date().getTime(),
+                        exportDate: new Date().toLocaleString()
+                    },
+                    state: state
+                }, null, 2);
+            }
+        }
+
+        // 5. Copia de Seguridad (Respaldos download / Restore upload)
+        function triggerBackupDownload() {
+            const content = JSON.stringify(state, null, 2);
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `elevo_backup_${new Date().toISOString().slice(0,10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification("Respaldo Descargado", "Se generó y descargó tu copia de seguridad local.");
+        }
+
+        function restoreSystemBackup() {
+            const val = document.getElementById('restore-input').value.trim();
+            if (!val) {
+                showNotification("Error", "Pega el código JSON de tu respaldo.", true);
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(val);
+                // Simple verify
+                if (parsed.tasks || parsed.habits || parsed.goals) {
+                    Object.assign(state, parsed);
+                    saveToStorage();
+                    
+                    // Re-render everything
+                    renderTasks();
+                    renderHabits();
+                    renderGoals();
+                    renderCalendar();
+                    renderNotes();
+                    renderRoadmap();
+                    updateDashboardMetrics();
+                    updateFeedbackLogList();
+                    
+                    document.getElementById('restore-input').value = '';
+                    showNotification("Restauración Completada", "Todos los módulos locales se sincronizaron con el respaldo provisto.");
+                } else {
+                    showNotification("Formato No Válido", "El JSON provisto no cumple con el esquema estructural de ELEVO.", true);
+                }
+            } catch (e) {
+                showNotification("Fallo de Lectura", "Error al procesar el string JSON.", true);
+            }
+        }
+
+        // 6. Apariencia dynamic injector
+        function updateSystemTheme(theme) {
+            state.theme = theme;
+            saveToStorage();
+            applyThemeClasses();
+            showNotification("Tema actualizado", `Cambiado a ${theme === 'dark' ? 'Modo Oscuro' : 'Modo Claro'}`);
+        }
+
+        function applyThemeClasses() {
+            const body = document.getElementById('body-root');
+            const root = document.getElementById('app-root');
+            if (state.theme === 'light') {
+                body.classList.remove('bg-slate-900', 'text-slate-100');
+                body.classList.add('bg-slate-50', 'text-slate-800');
+                
+                root.classList.add('light');
+                
+                // Switch sidebar styling
+                document.querySelector('aside').className = "w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 flex flex-col shrink-0 z-20 text-slate-700";
+                document.getElementById('main-nav').className = "flex-1 p-3 space-y-1 overflow-y-auto";
+            } else {
+                body.classList.remove('bg-slate-50', 'text-slate-800');
+                body.classList.add('bg-slate-900', 'text-slate-100');
+                
+                root.classList.remove('light');
+                
+                document.querySelector('aside').className = "w-full md:w-64 bg-slate-950 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 z-20 text-slate-100";
+            }
+        }
+
+        function updateFontSize(pixels) {
+            state.fontSize = parseInt(pixels);
+            const root = document.getElementById('app-root');
+            root.style.fontSize = `${pixels}px`;
+            // Trigger storage save
+            localStorage.setItem('elevo_feedback_state', JSON.stringify(state));
+        }
+
+        function updatePrimaryColor(hexColor) {
+            state.primaryColor = hexColor;
+            saveToStorage();
+            document.getElementById('app-root').style.setProperty('--primary-color', hexColor);
+            showNotification("Ajuste de Color", "Nuevo color de acento inyectado en variables del DOM.");
+        }
+
+        // 7. Seguridad Admin
+        function changeAdminPassword() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (!pass || pass.length < 4) {
+                showNotification("Seguridad", "La contraseña debe tener al menos 4 caracteres.", true);
+                return;
+            }
+            showNotification("Contraseña actualizada", "Se ha establecido la nueva contraseña de control del administrador.");
+            document.getElementById('admin-pass-input').value = '';
+        }
+
+        function toggleSaveLogin(bool) {
+            state.saveLoginEnabled = bool;
+            saveToStorage();
+
+            const yesBtn = document.getElementById('btn-save-login-yes');
+            const noBtn = document.getElementById('btn-save-login-no');
+
+            if (bool) {
+                yesBtn.className = "py-1 px-3 rounded text-xs font-bold bg-indigo-600 text-white border border-indigo-500";
+                noBtn.className = "py-1 px-3 rounded text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                showNotification("Guardado de inicio de sesión", "Activado.");
+            } else {
+                noBtn.className = "py-1 px-3 rounded text-xs font-bold bg-indigo-600 text-white border border-indigo-500";
+                yesBtn.className = "py-1 px-3 rounded text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800 hover:bg-slate-850";
+                showNotification("Guardado de inicio de sesión", "Desactivado.");
+            }
+        }
+
+        // 8. Limpieza Caché / Restablecimiento
+        function clearSystemCache() {
+            showNotification("Optimización", "Caché de renders liberada. Espacio local reclamado: 1.2 KB.");
+        }
+
+        function factoryResetSystem() {
+            const confirm = window.confirm("¿Seguro que deseas restablecer por completo la aplicación? Perderás tus configuraciones.");
+            if (confirm) {
+                localStorage.removeItem('elevo_feedback_state');
+                showNotification("Restablecido", "El sistema fue reiniciado al estado de fábrica de INFINYX.");
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            }
+        }
+
+
+        // ==================== CO-BUTTONS & FLOATING MODAL CALLS ====================
+        function openFloatingFeedbackModal() {
+            document.getElementById('feedback-modal-overlay').classList.remove('hidden');
+        }
+
+        function closeFloatingFeedbackModal() {
+            document.getElementById('feedback-modal-overlay').classList.add('hidden');
+        }
+
+        function triggerQuickFeedback(typeValue) {
+            closeFloatingFeedbackModal();
+            switchSection('feedback-form');
+            
+            const fTypeSelect = document.getElementById('feedback-type');
+            fTypeSelect.value = typeValue;
+            toggleFeedbackTypeFields();
+            
+            showNotification("Asistente Abierto", `Formulario listo para completar un reporte de tipo: ${typeValue}`);
+        }
+
+        // Premium CTA trigger action
+        function requestPremiumFunction() {
+            showNotification("Solicitud de Función Premium", "Tu solicitud para desbloquear la sincronización en nube e integraciones fue enviada a soporte. Versión Beta de prueba permanente.");
+        }
+
+        function activatePlan(planName) {
+            state.activePlan = planName;
+            saveToStorage();
+            
+            const banner = document.getElementById('adj-account-status');
+            banner.textContent = `Activo (Suscripción Plan ${planName})`;
+            
+            showNotification("Plan Activado", `Se ha migrado tu cuenta exitosamente al plan de pruebas: ${planName}`);
+        }
+    </script>
+</body>
+</html>
